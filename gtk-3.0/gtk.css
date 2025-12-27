@@ -1,0 +1,21 @@
+decoration {
+    border: 0px;
+    border-radius: 0px;
+}
+.fullscreen decoration, .maximized decoration {
+    border: 0px;
+}
+/* Round the top corners of the window header/titlebar */
+headerbar, .titlebar {
+    border-radius: 12px 12px 0 0;
+}
+
+/* Round the actual window frame */
+window.ssd decoration {
+    border-radius: 12px;
+}
+
+/* Optional: Round the bottom corners (only works for some apps) */
+.background {
+    border-radius: 0 0 12px 12px;
+}

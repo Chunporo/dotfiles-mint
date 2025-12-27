@@ -1,0 +1,86 @@
+# MuPDF Configuration File
+# This file documents configuration options for mupdf
+# 
+# To customize mupdf behavior, edit the mupdf-wrapper.sh script or
+# set environment variables before launching mupdf
+
+# ============================================================================
+# RESOLUTION / ZOOM
+# ============================================================================
+# Set initial zoom level (DPI)
+# Common values: 72 (default), 96, 120, 144, 192
+# Example: export MUPDF_RESOLUTION=120
+MUPDF_RESOLUTION=96
+
+# ============================================================================
+# ANTI-ALIASING
+# ============================================================================
+# Anti-aliasing quality (0-8, where 8 is best quality)
+# Lower values = faster rendering, higher values = smoother text
+# Example: export MUPDF_ANTIALIAS=8
+MUPDF_ANTIALIAS=8
+
+# ============================================================================
+# PAGE TINT COLOR
+# ============================================================================
+# Background tint color in hexadecimal RRGGBB format
+# Default: FFFAF0 (warm white/cream)
+# For dark mode: try 1E1E1E or 2D2D2D
+# Example: export MUPDF_TINT=1E1E1E
+MUPDF_TINT=FFFAF0
+
+# ============================================================================
+# COLOR INVERSION
+# ============================================================================
+# Invert colors (useful for dark mode)
+# 0 = off, 1 = on
+# Example: export MUPDF_INVERT=1
+MUPDF_INVERT=0
+
+# ============================================================================
+# KEYBOARD SHORTCUTS
+# ============================================================================
+# Navigation:
+#   q, ESC          - Quit
+#   f, PageDown     - Next page
+#   b, PageUp       - Previous page
+#   Home            - First page
+#   End             - Last page
+#   g               - Go to page (type page number, press Enter)
+#   +, =            - Zoom in
+#   -               - Zoom out
+#   0               - Fit to width
+#   w               - Fit to window
+#   h               - Fit to height
+#   r               - Rotate 90 degrees
+#   [               - Decrease gamma
+#   ]               - Increase gamma
+#   i               - Invert colors
+#   c               - Toggle continuous mode
+#   s               - Toggle presentation mode
+#   /               - Search forward
+#   ?               - Search backward
+#   n               - Next search result
+#   N               - Previous search result
+
+# ============================================================================
+# USAGE EXAMPLES
+# ============================================================================
+# Launch with custom resolution:
+#   MUPDF_RESOLUTION=120 mupdf document.pdf
+#
+# Launch with dark mode (inverted colors):
+#   MUPDF_INVERT=1 mupdf document.pdf
+#
+# Launch with dark background tint:
+#   MUPDF_TINT=1E1E1E mupdf document.pdf
+#
+# Open at specific page:
+#   mupdf document.pdf 5
+#
+# Combine options:
+#   MUPDF_RESOLUTION=120 MUPDF_INVERT=1 mupdf document.pdf
+
+
+
+

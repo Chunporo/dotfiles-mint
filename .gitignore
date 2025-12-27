@@ -1,0 +1,238 @@
+# =============================================================================
+# .config Directory .gitignore
+# =============================================================================
+# This file ignores cache, logs, and temporary files while preserving
+# important configuration files that should be version controlled.
+
+# =============================================================================
+# GENERAL PATTERNS
+# =============================================================================
+
+# Log files
+*.log
+*.log.*
+logs/
+**/logs/
+
+# Cache directories
+**/Cache/
+**/cache/
+**/*Cache/
+**/*cache/
+**/Code Cache/
+**/GPUCache/
+**/DawnGraphiteCache/
+**/DawnWebGPUCache/
+**/GrShaderCache/
+**/ShaderCache/
+**/GraphiteDawnCache/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.old
+*.bak
+*.backup
+*.journal
+*.wal
+*.lock
+*.pid
+
+# Binary files
+*.dmp
+*.so
+*.bin
+*.exe
+*.dll
+*.bdic
+*.dat
+*.db
+*.db-journal
+*.vscdb
+*.ldb
+*.pma
+*.pb
+*.binarypb
+*.bnk
+*.store
+*.zwc
+*.icns
+
+# =============================================================================
+# APPLICATION-SPECIFIC IGNORES
+# =============================================================================
+
+# Antigravity / Cursor / VS Code
+Antigravity/
+Cursor/
+**/blob_storage/
+**/CachedConfigurations/
+**/CachedData/
+**/CachedExtensionVSIXs/
+**/CachedProfilesData/
+**/Crashpad/
+**/Dictionaries/
+**/Local Storage/
+**/Session Storage/
+**/Shared Dictionary/
+**/SharedStorage*
+**/TransportSecurity/
+**/Trust Tokens*/
+**/Cookies*
+**/DIPS*
+**/Network Persistent State/
+**/Preferences
+**/User/
+**/machineid
+**/code.lock
+**/languagepacks.json
+
+# Browser data (Chromium, Chrome, etc.)
+chromium/
+chromium-backup/
+google-chrome/
+google-chrome-backup/
+**/ActorSafetyLists/
+**/AutofillStates/
+**/BrowserMetrics*/
+**/CertificateRevocation/
+**/component_crx_cache/
+**/CookieReadinessList/
+**/Crash Reports/
+**/Crowd Deny/
+**/Default/
+**/extensions_crx_cache/
+**/FileTypePolicies/
+**/First Run/
+**/first_party_sets.db*
+**/FirstPartySetsPreloaded/
+**/hyphen-data/
+**/Last Version/
+**/Local State/
+**/MEIPreload/
+**/NativeMessagingHosts/
+**/OnDeviceHeadSuggestModel/
+**/OpenCookieDatabase/
+**/OptimizationHints/
+**/OriginTrials/
+**/PKIMetadata/
+**/PrivacySandboxAttestationsPreloaded/
+**/ProbabilisticRevealTokenRegistry/
+**/Safe Browsing/
+**/SafetyTips/
+**/segmentation_platform/
+**/SSLErrorAssistant/
+**/Subresource Filter/
+**/TpcdMetadata/
+**/TrustTokenKeyCommitments/
+**/Variations/
+**/WasmTtsEngine/
+**/WidevineCdm/
+**/ZxcvbnData/
+
+# Bruno
+bruno/
+**/IndexedDB/
+**/WebStorage/
+**/collection-security.json
+**/cookies.json
+**/preferences.json
+
+# System / Desktop
+caja/desktop-metadata
+cinnamon/saved-session/
+cinnamon-monitors.xml~
+dconf/user
+ibus/bus/
+mozc/*.db
+pulse/*
+simple-scan/*
+xed/*
+xviewer/*
+
+# Input methods
+fcitx/cached_layout
+fcitx/clipboard/
+fcitx/data/
+fcitx/dbus/
+fcitx/log/
+fcitx/profile
+fcitx5/profile
+
+# Google Cloud
+gcloud/access_tokens.db
+gcloud/active_config
+gcloud/config_sentinel
+gcloud/configurations/
+gcloud/credentials.db
+gcloud/default_configs.db
+gcloud/hidden_gcloud_config_universe_descriptor_data_cache_configs.db
+gcloud/legacy_credentials/
+gcloud/logs/
+
+# Spotify
+spotify/*.bnk
+spotify/*.no-ext
+
+# Application data
+evolution/sources/
+nemo/*
+mupdf/*.no-ext
+wlogout/*.no-ext
+
+# =============================================================================
+# KEEP THESE (Important config files - explicitly tracked)
+# =============================================================================
+# These patterns ensure important config files are NOT ignored
+
+# Zsh configs
+!zsh/.zshrc
+!zsh/.zsh_plugins.txt
+!zsh/**/*.zsh
+
+# Kitty configs
+!kitty/kitty.conf
+!kitty/**/*.conf
+!kitty/**/*.py
+!kitty/**/*.sh
+
+# Btop configs
+!btop/btop.conf
+!btop/themes/
+
+# Fastfetch configs
+!fastfetch/config.jsonc
+!fastfetch/ascii/
+!fastfetch/images/
+!fastfetch/pngs/
+
+# Spicetify configs
+!spicetify/**/*.js
+!spicetify/**/*.ini
+!spicetify/**/*.css
+
+# Other important configs
+!gh/config.yml
+!gh/hosts.yml
+!ngrok/*.yml
+!devilspie2/*.lua
+!fcitx/conf/*.config
+!fcitx5/conf/*.conf
+!fontconfig/conf.d/*.conf
+!gtk-3.0/gtk.css
+!p10k/*.zsh
+!psd/*.conf
+!autostart/*.desktop
+!mimeapps.list
+!user-dirs.dirs
+!user-dirs.locale
+!cinnamon-monitors.xml
+!cinnamon/backgrounds/
+!cinnamon/spices/
+# Ignore the kitty-megalithic subfolder and its contents, except tracked configs
+kitty/kitty-megalithic/
+
+
