@@ -42,7 +42,9 @@
             "vlc",
             "rhythmbox",
             "spotify",
-            "zen"
+            "zen",
+            "io.github.celluloid_player.Celluloid",
+            "org.gnome.Rhythmbox3"
         ]
     },
     "section2": {

@@ -117,9 +117,9 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 
 # --- Text Search ---
-alias grep='grep --color=auto'
-alias egrep='egrep --color=auto'
-alias fgrep='fgrep --color=auto'
+alias grep='rg --color=auto'
+alias egrep='rg --color=auto --pcre2'
+alias fgrep='rg --color=auto --fixed-strings'
 
 # --- Safety (Interactive Prompts) ---
 alias cp='cp -i'
@@ -140,189 +140,26 @@ alias pbcopy='xclip -selection clipboard'
 # --- Configuration Management ---
 alias re='source ~/.config/zsh/.zshrc'
 
+
+alias pipi="uv pip install"
+
+# --- Open zsh config ---
+alias zshconfig="ag ~/.config/zsh/.zshrc"
+
 # =============================================================================
 # FUNCTIONS
 # =============================================================================
 
-# --- GitHub Subfolder Download ---
-# Usage: git-download <github_url> [destination_dir]
-# Example: git-download https://github.com/user/repo/tree/main/path/to/folder
-git-download() {
-    if [[ -z "$1" ]]; then
-        echo "Usage: git-download <github_url> [destination_dir]"
-        echo "Example: git-download https://github.com/user/repo/tree/main/path/to/folder"
-        return 1
-    fi
-
-    local url="$1"
-    local dest_dir="${2:-.}"
-    
-    # Convert to absolute path and normalize
-    if [[ "${dest_dir}" != /* ]]; then
-        dest_dir="${PWD}/${dest_dir}"
-    fi
-    dest_dir=$(cd "${dest_dir}" 2>/dev/null && pwd || echo "${dest_dir}")
-    
-    # Parse GitHub URL: https://github.com/owner/repo/tree/branch/path
-    if [[ ! "$url" =~ 'https://github\.com/([^/]+)/([^/]+)/tree/([^/]+)/(.+)' ]]; then
-        echo "Error: Invalid GitHub URL format"
-        echo "Expected: https://github.com/owner/repo/tree/branch/path"
-        return 1
-    fi
-
-    local owner="${match[1]}"
-    local repo="${match[2]}"
-    local branch="${match[3]}"
-    local folder_path="${match[4]}"
-    local repo_url="https://github.com/${owner}/${repo}.git"
-    local folder_name=$(basename "${folder_path}")
-    local final_dest="${dest_dir}/${folder_name}"
-    
-    echo "Downloading ${owner}/${repo}/${folder_path} (branch: ${branch})..."
-    
-    # Create temporary directory
-    local temp_dir=$(mktemp -d)
-    trap "rm -rf ${temp_dir}" EXIT
-    
-    # Try git sparse-checkout method
-    if command -v git >/dev/null 2>&1; then
-        echo "Using git sparse-checkout..."
-        local success=0
-        (
-            cd "${temp_dir}"
-            git init -q
-            git remote add origin "${repo_url}"
-            git config core.sparseCheckout true
-            mkdir -p .git/info
-            echo "${folder_path}/*" > .git/info/sparse-checkout
-            
-            if git fetch -q --depth=1 origin "${branch}" 2>/dev/null; then
-                git checkout -q FETCH_HEAD 2>/dev/null
-                
-                if [[ -d "${folder_path}" ]]; then
-                    mkdir -p "${dest_dir}"
-                    if cp -r "${folder_path}" "${final_dest}" 2>/dev/null; then
-                        if [[ -d "${final_dest}" ]]; then
-                            echo "✓ Downloaded to: ${final_dest}"
-                            exit 0
-                        fi
-                    fi
-                fi
-            fi
-            exit 1
-        )
-        success=$?
-        
-        if [[ $success -eq 0 && -d "${final_dest}" ]]; then
-            return 0
+# --- Load Scripts from scripts directory ---
+# Automatically loads all .zsh files from the scripts directory
+if [[ -d "$HOME/.config/zsh/scripts" ]]; then
+    for script in "$HOME/.config/zsh/scripts"/*.zsh; do
+        if [[ -r "$script" ]]; then
+            source "$script"
         fi
-    fi
-    
-    echo "Error: Failed to download. Make sure git is installed."
-    echo "Note: The folder path or branch might not exist."
-    return 1
-}
-
-# --- GitHub Repository Initialization ---
-# Usage: gh-repo-create [repo_name] [description]
-# Example: gh-repo-create my-project "My awesome project"
-# Creates a new public GitHub repo, initializes git if needed, and pushes initial commit
-gh-repo-create() {
-    # Check if gh CLI is installed
-    if ! command -v gh >/dev/null 2>&1; then
-        echo "Error: GitHub CLI (gh) is not installed."
-        echo "Install it with: sudo apt install gh"
-        return 1
-    fi
-
-    # Check if gh is authenticated
-    if ! gh auth status >/dev/null 2>&1; then
-        echo "Error: GitHub CLI is not authenticated."
-        echo "Run: gh auth login"
-        return 1
-    fi
-
-    # Get repo name from argument or current directory name
-    local repo_name="${1:-$(basename "$PWD")}"
-    
-    # Get description from second argument
-    local description="${2:-}"
-    
-    # Validate repo name (GitHub repo names must be alphanumeric, hyphens, underscores)
-    if [[ ! "$repo_name" =~ ^[a-zA-Z0-9._-]+$ ]]; then
-        echo "Error: Invalid repository name: $repo_name"
-        echo "Repository names can only contain alphanumeric characters, dots, hyphens, and underscores."
-        return 1
-    fi
-
-    # Check if git is already initialized
-    if [[ ! -d ".git" ]]; then
-        echo "Initializing git repository..."
-        git init
-    else
-        echo "Git repository already initialized."
-    fi
-
-    # Check if there's already a remote named origin
-    if git remote get-url origin >/dev/null 2>&1; then
-        echo "Warning: Remote 'origin' already exists."
-        echo "Current origin: $(git remote get-url origin)"
-        read -q "?Continue anyway? (y/N): " && echo
-        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-            echo "Aborted."
-            return 1
-        fi
-    fi
-
-    # Create GitHub repository
-    echo "Creating public GitHub repository: $repo_name"
-    local gh_args=("--public" "--source=." "--remote=origin")
-    
-    if [[ -n "$description" ]]; then
-        gh_args+=("--description" "$description")
-    fi
-    
-    if ! gh repo create "$repo_name" "${gh_args[@]}"; then
-        echo "Error: Failed to create GitHub repository."
-        return 1
-    fi
-
-    # Check if there are any files to commit
-    if [[ -z "$(git status --porcelain)" ]]; then
-        echo "No files to commit. Creating initial README..."
-        echo "# $repo_name" > README.md
-        if [[ -n "$description" ]]; then
-            echo "" >> README.md
-            echo "$description" >> README.md
-        fi
-        git add README.md
-    else
-        echo "Staging all files..."
-        git add .
-    fi
-
-    # Check if there's anything to commit
-    if [[ -n "$(git status --porcelain)" ]]; then
-        echo "Creating initial commit..."
-        git commit -m "Initial commit"
-    else
-        echo "No changes to commit."
-    fi
-
-    # Determine default branch name
-    local branch_name=$(git branch --show-current 2>/dev/null || echo "main")
-    
-    # Push to GitHub
-    echo "Pushing to GitHub..."
-    if git push -u origin "$branch_name"; then
-        local repo_url=$(gh repo view "$repo_name" --json url -q .url)
-        echo "✓ Repository created and pushed successfully!"
-        echo "  URL: $repo_url"
-    else
-        echo "Error: Failed to push to GitHub."
-        return 1
-    fi
-}
+    done
+    unset script
+fi
 
 
 
@@ -354,6 +191,8 @@ export PATH="$HOME/.local/bin:/usr/local/sbin:$PATH"
 export SPICETIFY_INSTALL="$HOME/.spicetify"
 export PATH="$PATH:$HOME/.spicetify"
 
+# Rust
+export PATH="/home/aoi/.local/share/cargo/bin:$PATH"
 # =============================================================================
 # THEME & PLUGINS
 # =============================================================================
@@ -383,14 +222,14 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 # --- zsh-syntax-highlighting ---
 # Note: This plugin MUST be loaded last (ensured by order in .zsh_plugins.txt)
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern cursor root line)
-ZSH_HIGHLIGHT_STYLES[command]='fg=green'
+# ZSH_HIGHLIGHT_STYLES[command]='fg=green'
 ZSH_HIGHLIGHT_STYLES[builtin]='fg=cyan'
 ZSH_HIGHLIGHT_STYLES[function]='fg=yellow'
 ZSH_HIGHLIGHT_STYLES[alias]='fg=magenta'
 
 # --- zsh-completions ---
 # Additional completions are automatically loaded
-# No additional configuration needed
+# No additional configuration neededa
 
 # --- fzf (Fuzzy Finder) ---
 # Setup fzf key bindings and fuzzy completion (system installation)
@@ -414,3 +253,38 @@ fi
 # =============================================================================
 # END OF CONFIGURATION
 # =============================================================================
+
+# Organized Zsh Configuration
+# Main entry point that loads all configuration from $HOME/.zsh/
+
+# Source the main zsh configuration
+# source $HOME/.zsh/init.zsh
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/aoi/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/aoi/miniforge3/etc/profile.d/conda.sh" ]; then
+        . "/home/aoi/miniforge3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/aoi/miniforge3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+
+# >>> mamba initialize >>>
+# !! Contents within this block are managed by 'mamba shell init' !!
+export MAMBA_EXE='/home/aoi/miniforge3/bin/mamba';
+export MAMBA_ROOT_PREFIX='/home/aoi/miniforge3';
+__mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__mamba_setup"
+else
+    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+fi
+unset __mamba_setup
+# <<< mamba initialize <<<

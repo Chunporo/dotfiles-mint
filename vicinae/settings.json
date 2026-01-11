@@ -9,22 +9,26 @@
 // Learn more about configuration at https://docs.vicinae.com/config
 
 {
-   "close_on_focus_loss": true,
-   "pop_to_root_on_close": true,
-   "favicon_service": "twenty",
-   "font": {
-      "normal": {
-         "family": "Noto Sans",
-         "size": 10.5
-      }
-   },
-   "theme": {
-      "dark": {
-         "name": "ayu-mirage",
-         "icon_theme": "WhiteSur-dark"
-      }
-   },
-   "launcher_window": {
-      "opacity": 0.95
-   }
+  "close_on_focus_loss": true,
+  "pop_to_root_on_close": true,
+  "favicon_service": "twenty",
+  "font": {
+    "normal": {
+      "family": "Noto Sans",
+      "size": 10.5
+    }
+  },
+  "theme": {
+    "dark": {
+      "name": "nord",
+      "icon_theme": "WhiteSur-dark"
+    }
+  },
+  "launcher_window": {
+    "opacity": 0.95,
+    "screen": "HDMI-1-0",
+    "layer_shell": {
+      "enabled": false
+    }
+  }
 }

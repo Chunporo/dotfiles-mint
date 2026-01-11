@@ -1,0 +1,20 @@
+{
+  "disabled_plugins": {
+    "__class__": "set",
+    "__value__": []
+  },
+  "enabled_plugins": {
+    "__class__": "set",
+    "__value__": [
+      "Kobo Reader Device Interface"
+    ]
+  },
+  "filetype_mapping": {},
+  "plugin_customization": {},
+  "plugins": {
+    "Kobo Metadata": "/home/aoi/.config/calibre/plugins/Kobo Metadata.zip",
+    "Kobo Utilities": "/home/aoi/.config/calibre/plugins/Kobo Utilities.zip",
+    "KoboTouch - Metaguide Driver (intellireading)": "/home/aoi/.config/calibre/plugins/KoboTouch - Metaguide Driver (intellireading).zip",
+    "KoboTouch Config Button": "/home/aoi/.config/calibre/plugins/KoboTouch Config Button.zip"
+  }
+}
